@@ -135,3 +135,4 @@ CI (GitHub Actions) runs RuboCop, Brakeman and the RSpec suite, with a read-only
 - Authorization policies (e.g. Pundit) instead of ad-hoc role checks
 - Token-based API authentication
 - Seed data for development
+- Docker + AWS deployment (Terraform, CI/CD, monitoring): planned in [README_devops.md](README_devops.md)

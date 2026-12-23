@@ -20,6 +20,18 @@
 - [ ] Upgrade Rails 8.0.4 -> 8.1.x (support ends 2026-11-07; Brakeman EOLRails fails the `scan_ruby` CI job; see dependabot branch `rails-8.1.3`).
 - [ ] Test `rails-reviewer` on a deliberately flawed change (missing `includes`, missing `require_admin!`, spec without expectation) on a throwaway branch, to check it catches them.
 
+## DevOps (plan in `README_devops.md`, section 9)
+Phase 1, prepare (no AWS costs):
+- [ ] Docker: image + Docker Compose working locally (`RAILS_FORCE_SSL` and `DB_HOST` env vars in Rails config).
+- [ ] Terraform in `infra/`: budget, ECR, security groups, RDS (backups), 2 EC2, ALB, IAM/OIDC, logs, SNS, 5XX alarm; `terraform validate`.
+- [ ] GitHub Actions deploy workflow (build, push to ECR, rolling deploy through SSM).
+- [ ] Runbook `docs/runbook_5xx.md` and k6 scripts in `loadtest/`.
+- [ ] Cost estimate (AWS Pricing Calculator) and budget limit.
+
+Phase 2, create (costs start): bootstrap S3 state bucket, `terraform plan`/`apply` (budget first), secrets in SSM, first deploy.
+
+Phase 3, test: forced 5XX + runbook, one-instance failure, k6 load/stress tests, RDS restore (optional), `terraform destroy` when done.
+
 ## Web (after the API version)
 - [ ] Web user administration by admin.
 - [ ] Wire up `cart_controller.js` (quantity +/-) in the cart view, or delete it.
