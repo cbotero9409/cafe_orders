@@ -22,7 +22,7 @@ class Api::V1::OrdersController < Api::BaseController
     if result.success?
       render json: OrderSerializer.new(result.data), status: :created
     else
-      render json: { errors: result.errors }, status: :unprocessable_entity
+      render json: { errors: result.errors }, status: :unprocessable_content
     end
   end
 

@@ -19,7 +19,7 @@ class Api::V1::ProductsController < Api::BaseController
     if product.save
       render json: ProductSerializer.new(product), status: :created
     else
-      render json: { errors: product.errors.full_messages }, status: :unprocessable_entity
+      render json: { errors: product.errors.full_messages }, status: :unprocessable_content
     end
   end
 
@@ -29,7 +29,7 @@ class Api::V1::ProductsController < Api::BaseController
     if product.update(product_params)
       render json: ProductSerializer.new(product)
     else
-      render json: { errors: product.errors.full_messages }, status: :unprocessable_entity
+      render json: { errors: product.errors.full_messages }, status: :unprocessable_content
     end
   end
 

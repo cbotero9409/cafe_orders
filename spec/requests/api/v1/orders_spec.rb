@@ -51,7 +51,7 @@ RSpec.describe "Api::V1::Orders", type: :request do
       it "returns 422" do
         post "/api/v1/orders", params: params.to_json, headers: headers
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
 
         json = JSON.parse(response.body)
         expect(json["errors"]).to be_present
