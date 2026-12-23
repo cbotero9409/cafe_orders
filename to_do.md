@@ -17,7 +17,6 @@
 - [ ] Token-based API auth (API currently relies on session cookies).
 
 ## Maintenance
-- [ ] Close the dependabot branch `rails-8.1.3` (superseded by the 8.1.4.1 upgrade).
 - [ ] Decide: drop Active Storage from `config/application.rb` (unused), so `app:update` stops generating its migrations.
 - [ ] Test `rails-reviewer` on a deliberately flawed change (missing `includes`, missing `require_admin!`, spec without expectation) on a throwaway branch, to check it catches them.
 

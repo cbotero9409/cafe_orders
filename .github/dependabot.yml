@@ -1,12 +1,22 @@
 version: 2
 updates:
+# One PR per month with all gem updates.
 - package-ecosystem: bundler
   directory: "/"
   schedule:
-    interval: daily
-  open-pull-requests-limit: 10
+    interval: monthly
+  open-pull-requests-limit: 2
+  groups:
+    gems:
+      patterns:
+        - "*"
+# One PR per month with all GitHub Actions updates.
 - package-ecosystem: github-actions
   directory: "/"
   schedule:
-    interval: daily
-  open-pull-requests-limit: 10
+    interval: monthly
+  open-pull-requests-limit: 2
+  groups:
+    actions:
+      patterns:
+        - "*"
