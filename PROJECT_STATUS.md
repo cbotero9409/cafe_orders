@@ -54,6 +54,7 @@ _Dates, commits and branches are not tracked here; use `git log` for that._
 - Ruby 3.4.13 (`.ruby-version` and Dockerfile), because `ruby/setup-ruby` has no 3.4.5 build for `ubuntu-latest` (now Ubuntu 26.04).
 - CI least privilege: `.github/workflows/ci.yml` sets a workflow-level `permissions: contents: read`, so `GITHUB_TOKEN` is read-only in every job. A job that later needs more (PR comments, SARIF upload) should get that permission on the job itself. The workflow also has a `workflow_dispatch` trigger, so it can be run by hand (`gh workflow run ci.yml --ref <branch>`) once it is on `main`.
 
+- Rails 8.1.4.1 (upgraded from 8.0.4 with `bin/rails app:update`). `config.load_defaults` is still `8.0`; the new defaults wait in `config/initializers/new_framework_defaults_8_1.rb`. Kept custom `bin/dev` (foreman + Tailwind watcher) and the letter_opener settings; restored the production SSL, Solid Cache and Solid Queue settings the 8.1 template had reset. `bin/ci` runs the local CI steps from `config/ci.rb` (setup, RuboCop, importmap audit, Brakeman, RSpec, seeds).
 - VS Code debugging: `.vscode/launch.json` provides launch configs for the current spec file, the Rails server, and attaching to a running process (Ruby LSP + `debug` gem).
 - VS Code Testing view: the `ruby-lsp-rspec` gem (development group) lets Ruby LSP discover and run RSpec specs from the Testing sidebar, including debugging with breakpoints.
 
@@ -102,6 +103,7 @@ _Dates, commits and branches are not tracked here; use `git log` for that._
 - [x] User profile page and self-edit (web, via `Users::UpdateProfile`)
 - [ ] Admin user management (web), after the API version
 - [x] CI running the RSpec suite
+- [x] Rails 8.1 (8.1.4.1), still on `load_defaults 8.0`
 
 ## Current Development Focus
 
@@ -114,7 +116,7 @@ The customer flow (browse → cart → checkout → order history) and admin pro
 3. **Token-based API auth:** replace session cookies before a real client uses the API.
 4. **Web admin user management** (own profile is done; reuse `Users::UpdateProfile` for the API `PATCH /me`), reusing the services from step 2.
 5. **Small cleanups:** remove the commented-out `require_admin!` in `Api::V1::OrdersController`; wire `cart_controller.js` into the cart view or delete it; add a text version of the confirmation email; seed sample products in `db/seeds.rb` (dev users incl. an admin are already seeded).
-6. **Rails upgrade:** 8.0.4 reaches end of support on 2026-11-07, so Brakeman's EOLRails check currently fails the `scan_ruby` CI job. Upgrade to 8.1.x.
+6. **Rails 8.1 follow-up:** rename `:unprocessable_entity` to `:unprocessable_content`, then enable the 8.1 framework defaults one by one and switch to `load_defaults 8.1`.
 7. **Later:** authorization policies (Pundit).
 
 ## Architectural Notes
