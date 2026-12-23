@@ -36,7 +36,7 @@ RSpec.describe "Api::V1::Auth", type: :request do
         params[:user][:email] = "fail"
         post "/api/v1/auth/signup", params: params.to_json, headers: headers
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(json["errors"]).to be_present
       end
     end

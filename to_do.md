@@ -17,7 +17,8 @@
 - [ ] Token-based API auth (API currently relies on session cookies).
 
 ## Maintenance
-- [ ] Upgrade Rails 8.0.4 -> 8.1.x (support ends 2026-11-07; Brakeman EOLRails fails the `scan_ruby` CI job; see dependabot branch `rails-8.1.3`).
+- [ ] Close the dependabot branch `rails-8.1.3` (superseded by the 8.1.4.1 upgrade).
+- [ ] Decide: drop Active Storage from `config/application.rb` (unused), so `app:update` stops generating its migrations.
 - [ ] Test `rails-reviewer` on a deliberately flawed change (missing `includes`, missing `require_admin!`, spec without expectation) on a throwaway branch, to check it catches them.
 
 ## DevOps (plan in `README_devops.md`, section 9)

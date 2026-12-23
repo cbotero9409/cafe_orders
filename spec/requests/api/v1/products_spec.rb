@@ -105,7 +105,7 @@ RSpec.describe "Api::V1::Products", type: :request do
       it "returns unprocessable entity when params are invalid" do
         post "/api/v1/products", params: { product: { name: "" } }.to_json, headers: headers
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(json["errors"]).to be_present
       end
     end
@@ -131,7 +131,7 @@ RSpec.describe "Api::V1::Products", type: :request do
       it "returns unprocessable entity when params are invalid" do
         patch "/api/v1/products/#{product.id}", params: { product: { name: "" } }.to_json, headers: headers
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(json["errors"]).to be_present
       end
 
